@@ -1,0 +1,21 @@
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function ProtectedRoute({ children, adminOnly = false }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="splash-screen">
+        <div className="splash-logo">🌿</div>
+        <div className="splash-spinner" />
+        <p>Loading Eco-Share...</p>
+      </div>
+    );
+  }
+
+  if (!user) return <Navigate to="/login" replace />;
+  if (adminOnly && user.role !== 'admin') return <Navigate to="/dashboard" replace />;
+
+  return children;
+}

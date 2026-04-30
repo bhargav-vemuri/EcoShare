@@ -1,0 +1,57 @@
+/* ── Cancel Ride Button ── */
+.btn-cancel-ride {
+  display: flex; align-items: center; gap: 0.4rem; justify-content: center;
+  width: 100%; padding: 0.65rem;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.2);
+  color: var(--red);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 600;
+  transition: all var(--transition);
+}
+.btn-cancel-ride:hover { background: rgba(248,113,113,0.18); }
+.creator-actions { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+
+/* ── Pagination ── */
+.pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.page-btn {
+  padding: 0.5rem 1.2rem;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  color: var(--text-secondary); border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; transition: all var(--transition);
+}
+.page-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.page-info { font-size: 0.875rem; color: var(--text-secondary); }
+
+/* ── Admin Icon Buttons ── */
+.admin-actions { display: flex; align-items: center; gap: 0.4rem; }
+.btn-icon {
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition); flex-shrink: 0;
+}
+.btn-icon-red   { background: rgba(248,113,113,0.1);  color: var(--red); }
+.btn-icon-red:hover   { background: rgba(248,113,113,0.25); }
+.btn-icon-warn  { background: rgba(251,146,60,0.1);   color: var(--orange); }
+.btn-icon-warn:hover  { background: rgba(251,146,60,0.25); }
+.btn-icon-green { background: rgba(52,211,153,0.1);   color: var(--green); }
+.btn-icon-green:hover { background: rgba(52,211,153,0.25); }
+.btn-icon-blue  { background: rgba(96,165,250,0.1);   color: var(--blue); }
+.btn-icon-blue:hover  { background: rgba(96,165,250,0.25); }
+.row-banned td  { opacity: 0.65; }
+.role-banned { background: rgba(248,113,113,0.1); color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+.role-ok     { background: rgba(52,211,153,0.1);  color: var(--green); border: 1px solid rgba(52,211,153,0.25);  }
+.stat-red .stat-icon { background: rgba(248,113,113,0.15); color: var(--red); }
+
+/* ── Clickable stat tiles (Completed / Active Rides) ── */
+.stat-clickable {
+  cursor: pointer;
+  user-select: none;
+}
+.stat-clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-light);
+}
+.stat-clickable:active { transform: translateY(-1px); }
