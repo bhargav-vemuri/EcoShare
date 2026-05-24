@@ -20,21 +20,22 @@ A full-stack, production-ready web application for campus ride-sharing. Built wi
 
 ```
 eco share/
-├── server.js              # Express entry point
-├── .env                   # Backend env variables
-├── package.json           # Backend dependencies
-├── config/
-│   └── db.js              # MongoDB connection
-├── models/
-│   ├── User.js            # User schema
-│   ├── Ride.js            # Ride schema
-│   └── Booking.js         # Booking schema
-├── middleware/
-│   └── auth.js            # JWT protect + adminOnly
-├── routes/
-│   ├── auth.js            # /api/auth/*
-│   ├── rides.js           # /api/rides/*
-│   └── admin.js           # /api/admin/*
+├── backend/
+│   ├── server.js              # Express entry point
+│   ├── .env                   # Backend env variables
+│   ├── package.json           # Backend dependencies
+│   ├── config/
+│   │   └── db.js              # MongoDB connection
+│   ├── models/
+│   │   ├── User.js            # User schema
+│   │   ├── Ride.js            # Ride schema
+│   │   └── Booking.js         # Booking schema
+│   ├── middleware/
+│   │   └── auth.js            # JWT protect + adminOnly
+│   └── routes/
+│       ├── auth.js            # /api/auth/*
+│       ├── rides.js           # /api/rides/*
+│       └── admin.js           # /api/admin/*
 └── frontend/
     ├── index.html
     ├── vite.config.js
@@ -72,13 +73,17 @@ eco share/
 ### 2. Setup Backend
 
 ```bash
-# In the root (eco share/) folder:
+# Navigate to the backend folder:
+cd backend
+
+# Install dependencies
 npm install
 
 # Edit .env — set your MONGO_URI
 # Default: mongodb://localhost:27017/ecoshare
 
-npm run dev     # starts on http://localhost:5000
+# Start the development server
+npm run dev     # starts on http://localhost:5001
 ```
 
 ### 3. Setup Frontend
@@ -159,9 +164,9 @@ db.users.updateOne({ email: "you@college.edu" }, { $set: { role: "admin" } })
 
 ## 🌐 Environment Variables
 
-### Backend (`.env`)
+### Backend (`backend/.env`)
 ```
-PORT=5000
+PORT=5001
 MONGO_URI=mongodb://localhost:27017/ecoshare
 JWT_SECRET=your_jwt_secret_here
 CLIENT_URL=http://localhost:5173
@@ -171,7 +176,7 @@ NODE_ENV=development
 
 ### Frontend (`frontend/.env`)
 ```
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=http://localhost:5001/api
 ```
 
 ---

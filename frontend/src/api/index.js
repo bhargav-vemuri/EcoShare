@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001/api',
 });
 
 // ─── Request interceptor: attach JWT token ────────────────────────────────────
@@ -20,7 +20,7 @@ API.interceptors.response.use(
 
     if (
       status === 401 &&
-      (message.includes('expired') || message.includes('invalid token') || message.includes('no token'))
+      (message.includes('expired') || message.includes('invalid token') || message.includes('no token') || message.includes('stale'))
     ) {
       // Token is stale or invalid — clear and redirect to login
       localStorage.removeItem('ecoshare_token');

@@ -30,11 +30,6 @@ const connectDB = async () => {
       usingMemory = true;
     }
 
-    // ── Auto-seed on BOTH real MongoDB and in-memory DB ────────────────────
-    // seedDemoData() checks internally if data already exists, so it's safe
-    // to call every startup — it only seeds on a fresh / empty database.
-    const seedDemoData = require('../seedData');
-    await seedDemoData();
 
     if (!usingMemory) {
       console.log('💡 Connected to MongoDB Compass / real DB. Data persists across restarts.');
